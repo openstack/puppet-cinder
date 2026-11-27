@@ -1,0 +1,4 @@
+---
+features:
+  - |
+    Add parameter to set disk_geometry for rbd volume driver.

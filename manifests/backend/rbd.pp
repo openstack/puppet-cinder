@@ -111,6 +111,11 @@
 #   this volume service.
 #   Defaults to $facts['os_service_default']
 #
+# [*disk_geometry*]
+#   (optional) Configure the reported geometry (physical, logical)
+#   block size.
+#   Defaults to $facts['os_service_default']
+#
 # [*manage_volume_type*]
 #   (Optional) Whether or not manage Cinder Volume type.
 #   If set to true, a Cinder Volume type will be created
@@ -130,30 +135,31 @@
 define cinder::backend::rbd (
   $rbd_pool,
   $rbd_user,
-  $backend_host                      = undef,
-  $volume_backend_name               = $name,
-  $backend_availability_zone         = $facts['os_service_default'],
-  $reserved_percentage               = $facts['os_service_default'],
-  $max_over_subscription_ratio       = $facts['os_service_default'],
-  $image_upload_use_cinder_backend   = $facts['os_service_default'],
-  $image_upload_use_internal_tenant  = $facts['os_service_default'],
-  Cinder::CephConf $rbd_ceph_conf    = '/etc/ceph/ceph.conf',
-  $rbd_flatten_volume_from_snapshot  = $facts['os_service_default'],
-  $rbd_secret_uuid                   = $facts['os_service_default'],
-  $rbd_max_clone_depth               = $facts['os_service_default'],
-  $rados_connect_timeout             = $facts['os_service_default'],
-  $rados_connection_interval         = $facts['os_service_default'],
-  $rados_connection_retries          = $facts['os_service_default'],
-  $rbd_store_chunk_size              = $facts['os_service_default'],
-  $report_dynamic_total_capacity     = $facts['os_service_default'],
-  $rbd_exclusive_cinder_pool         = $facts['os_service_default'],
-  $enable_deferred_deletion          = $facts['os_service_default'],
-  $deferred_deletion_delay           = $facts['os_service_default'],
-  $deferred_deletion_purge_interval  = $facts['os_service_default'],
-  $rbd_concurrent_flatten_operations = $facts['os_service_default'],
-  Boolean $manage_volume_type        = false,
-  Boolean $manage_package            = true,
-  Hash $extra_options                = {},
+  $backend_host                        = undef,
+  $volume_backend_name                 = $name,
+  $backend_availability_zone           = $facts['os_service_default'],
+  $reserved_percentage                 = $facts['os_service_default'],
+  $max_over_subscription_ratio         = $facts['os_service_default'],
+  $image_upload_use_cinder_backend     = $facts['os_service_default'],
+  $image_upload_use_internal_tenant    = $facts['os_service_default'],
+  Cinder::CephConf $rbd_ceph_conf      = '/etc/ceph/ceph.conf',
+  $rbd_flatten_volume_from_snapshot    = $facts['os_service_default'],
+  $rbd_secret_uuid                     = $facts['os_service_default'],
+  $rbd_max_clone_depth                 = $facts['os_service_default'],
+  $rados_connect_timeout               = $facts['os_service_default'],
+  $rados_connection_interval           = $facts['os_service_default'],
+  $rados_connection_retries            = $facts['os_service_default'],
+  $rbd_store_chunk_size                = $facts['os_service_default'],
+  $report_dynamic_total_capacity       = $facts['os_service_default'],
+  $rbd_exclusive_cinder_pool           = $facts['os_service_default'],
+  $enable_deferred_deletion            = $facts['os_service_default'],
+  $deferred_deletion_delay             = $facts['os_service_default'],
+  $deferred_deletion_purge_interval    = $facts['os_service_default'],
+  $rbd_concurrent_flatten_operations   = $facts['os_service_default'],
+  Cinder::Disk_geometry $disk_geometry = $facts['os_service_default'],
+  Boolean $manage_volume_type          = false,
+  Boolean $manage_package              = true,
+  Hash $extra_options                  = {},
 ) {
   include cinder::deps
   include cinder::params
@@ -186,6 +192,7 @@ define cinder::backend::rbd (
     "${name}/deferred_deletion_purge_interval":  value => $deferred_deletion_purge_interval;
     "${name}/rbd_concurrent_flatten_operations": value => $rbd_concurrent_flatten_operations;
     "${name}/report_discard_supported":          value => true;
+    "${name}/disk_geometry":                     value => $disk_geometry;
   }
 
   if $manage_volume_type {

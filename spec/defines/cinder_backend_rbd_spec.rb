@@ -50,6 +50,7 @@ describe 'cinder::backend::rbd' do
         is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/deferred_deletion_purge_interval").with_value('<SERVICE DEFAULT>')
         is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/rbd_concurrent_flatten_operations").with_value('<SERVICE DEFAULT>')
         is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/report_discard_supported").with_value(true)
+        is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/disk_geometry").with_value('<SERVICE DEFAULT>')
       }
 
       context 'with parameters' do
@@ -75,6 +76,7 @@ describe 'cinder::backend::rbd' do
             :deferred_deletion_delay           => 0,
             :deferred_deletion_purge_interval  => 60,
             :rbd_concurrent_flatten_operations => 3,
+            :disk_geometry                     => '512e',
           })
         end
 
@@ -108,6 +110,7 @@ describe 'cinder::backend::rbd' do
           is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/deferred_deletion_purge_interval").with_value(params[:deferred_deletion_purge_interval])
           is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/rbd_concurrent_flatten_operations").with_value(params[:rbd_concurrent_flatten_operations])
           is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/report_discard_supported").with_value(true)
+          is_expected.to contain_cinder_config("#{req_params[:volume_backend_name]}/disk_geometry").with_value('512e')
         }
       end
 
