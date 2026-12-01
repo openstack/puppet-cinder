@@ -1,12 +1,9 @@
-Team and repository tags
-========================
+puppet-cinder
+=============
 
-[![Team and repository tags](https://governance.openstack.org/tc/badges/puppet-cinder.svg)](https://governance.openstack.org/tc/reference/tags/index.html)
+![Repository tags](https://governance.openstack.org/tc/badges/puppet-cinder.svg)
 
 <!-- Change things from this point on -->
-
-cinder
-======
 
 #### Table of Contents
 
